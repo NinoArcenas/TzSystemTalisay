@@ -41,8 +41,8 @@
       <div class="toggle">New here? <button id="toggleMode" type="button">Switch to Register</button></div>
       
       <div class="note">
-        <strong>GitHub Pages Demo:</strong> This is a static demo of the login interface. 
-        For demonstration purposes, any username/password combination will work to access the dashboard.
+        <strong>Login System:</strong> Please register with a username and password to access the dashboard.
+        Your information will be securely stored in the database.
       </div>
     </div>
 
@@ -65,11 +65,36 @@
 
       registerBtn.addEventListener('click', () => {
         const username = document.getElementById('username').value.trim();
-        if (!username) {
-          msg.textContent = 'Please enter a username';
+        const password = document.getElementById('password').value;
+        
+        if (!username || !password) {
+          msg.textContent = 'Please enter both username and password';
           return;
         }
-        msg.textContent = `User "${username}" registered successfully! (Demo)`;
+        
+        // Call the API to register the user
+        fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ username, password }),
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.message === "Registered successfully.") {
+            msg.textContent = `User "${username}" registered successfully!`;
+            msg.style.color = 'green';
+          } else {
+            msg.textContent = data.message || 'Registration failed';
+            msg.style.color = 'red';
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          msg.textContent = 'Registration failed. Please try again.';
+          msg.style.color = 'red';
+        });
       });
 
       form.addEventListener('submit', (e) => {
@@ -77,17 +102,58 @@
         const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value;
         
-        if (!username) {
-          msg.textContent = 'Please enter a username';
+        if (!username || !password) {
+          msg.textContent = 'Please enter both username and password';
           return;
         }
         
         if (mode === 'login') {
-          // In static demo, just redirect to dashboard with username
-          window.location.href = `dashboard.html?username=${encodeURIComponent(username)}`;
+          // Call the API to login
+          fetch('/api/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password }),
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.message === "Login successful.") {
+              window.location.href = '/dashboard';
+            } else {
+              msg.textContent = data.message || 'Login failed';
+              msg.style.color = 'red';
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            msg.textContent = 'Login failed. Please try again.';
+            msg.style.color = 'red';
+          });
         } else {
-          // Register mode
-          msg.textContent = `User "${username}" registered successfully! (Demo)`;
+          // Register mode - submit the form
+          fetch('/api/register', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ username, password }),
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.message === "Registered successfully.") {
+              msg.textContent = `User "${username}" registered successfully!`;
+              msg.style.color = 'green';
+            } else {
+              msg.textContent = data.message || 'Registration failed';
+              msg.style.color = 'red';
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            msg.textContent = 'Registration failed. Please try again.';
+            msg.style.color = 'red';
+          });
         }
       });
     </script>
