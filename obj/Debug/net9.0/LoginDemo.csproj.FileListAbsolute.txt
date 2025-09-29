@@ -75,5 +75,6 @@ D:\System\TestTraeCode\obj\Debug\net9.0\refint\LoginDemo.dll
 D:\System\TestTraeCode\obj\Debug\net9.0\LoginDemo.pdb
 D:\System\TestTraeCode\obj\Debug\net9.0\LoginDemo.genruntimeconfig.cache
 D:\System\TestTraeCode\obj\Debug\net9.0\ref\LoginDemo.dll
-D:\System\TestTraeCode\obj\Debug\net9.0\compressed\5phmspjoaj-7k97pgrrey.gz
-D:\System\TestTraeCode\obj\Debug\net9.0\compressed\5gj8aqwc84-sjgejelqir.gz
+D:\System\TestTraeCode\obj\Debug\net9.0\LoginDemo.sourcelink.json
+D:\System\TestTraeCode\obj\Debug\net9.0\compressed\5phmspjoaj-nbvtkidnh8.gz
+D:\System\TestTraeCode\obj\Debug\net9.0\compressed\5gj8aqwc84-t949rw2gty.gz
