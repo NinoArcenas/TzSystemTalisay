@@ -38,8 +38,10 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload wwwroot directory
+          # Upload wwwroot directory contents to the root
           path: './wwwroot'
+          # Ensure files are placed at the root of the site
+          artifact-name: github-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
