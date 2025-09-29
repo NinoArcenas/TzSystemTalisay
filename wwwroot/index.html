@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Demo</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#f5f7fb; margin:0; }
+      .container { max-width: 420px; margin: 60px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+      h1 { font-size: 20px; margin:0 0 16px; }
+      form { display:flex; flex-direction:column; gap:12px; }
+      label { font-size: 13px; color:#333; }
+      input { padding:10px 12px; border:1px solid #d0d7de; border-radius:8px; font-size:14px; }
+      button { background:#2563eb; color:#fff; border:none; padding:10px 12px; border-radius:8px; font-weight:600; cursor:pointer; }
+      button.secondary { background:#6b7280; }
+      .row { display:flex; gap:8px; }
+      .msg { margin-top:10px; font-size:13px; }
+      .toggle { margin-top:12px; font-size:13px; color:#1f2937; }
+      .toggle button { background:none; color:#2563eb; padding:0; border:none; cursor:pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="title">Login</h1>
+      <form id="form">
+        <div>
+          <label>Username</label>
+          <input type="text" id="username" required />
+        </div>
+        <div>
+          <label>Password</label>
+          <input type="password" id="password" required />
+        </div>
+        <div class="row">
+          <button type="submit" id="submit">Login</button>
+          <button type="button" class="secondary" id="registerBtn">Register</button>
+        </div>
+        <div class="msg" id="msg"></div>
+      </form>
+      <div class="toggle">New here? <button id="toggleMode" type="button">Switch to Register</button></div>
+    </div>
+
+    <script>
+      const form = document.getElementById('form');
+      const msg = document.getElementById('msg');
+      const title = document.getElementById('title');
+      const submit = document.getElementById('submit');
+      const toggleMode = document.getElementById('toggleMode');
+      const registerBtn = document.getElementById('registerBtn');
+      let mode = 'login';
+
+      toggleMode.addEventListener('click', () => {
+        mode = mode === 'login' ? 'register' : 'login';
+        title.textContent = mode === 'login' ? 'Login' : 'Register';
+        submit.textContent = mode === 'login' ? 'Login' : 'Register';
+        registerBtn.style.display = mode === 'login' ? 'inline-block' : 'none';
+        msg.textContent = '';
+      });
+
+      registerBtn.addEventListener('click', async () => {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        msg.textContent = '';
+        const res = await fetch('/api/register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        msg.textContent = data.message || (res.ok ? 'Registered.' : 'Failed.');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        msg.textContent = '';
+        const url = mode === 'login' ? '/api/login' : '/api/register';
+        const res = await fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if(res.ok){
+          window.location.href = '/dashboard';
+        } else {
+          msg.textContent = data.message || 'Failed.';
+        }
+      });
+    </script>
+  </body>
+</html>
